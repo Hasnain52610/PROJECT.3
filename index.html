@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Picker Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background-color 0.4s ease;
+        }
+
+        h1 {
+            margin-top: 40px;
+        }
+
+        .color-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px;
+        }
+
+        .color-box {
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .color-box:hover {
+            transform: scale(1.1);
+        }
+
+        .blue { background-color: blue; }
+        .red { background-color: red; }
+        .green { background-color: green; }
+        .purple { background-color: purple; }
+
+        .reset-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: black;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .reset-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .color-box {
+                width: 90px;
+                height: 90px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Select a Background Color</h1>
+
+    <div class="color-container">
+        <div class="color-box blue" onclick="changeColor('blue')">Blue</div>
+        <div class="color-box red" onclick="changeColor('red')">Red</div>
+        <div class="color-box green" onclick="changeColor('green')">Green</div>
+        <div class="color-box purple" onclick="changeColor('purple')">Purple</div>
+    </div>
+
+    <button class="reset-btn" onclick="resetColor()">Reset</button>
+
+    <script>
+        function changeColor(color) {
+            document.body.style.backgroundColor = color;
+        }
+
+        function resetColor() {
+            document.body.style.backgroundColor = "";
+        }
+    </script>
+
+</body>
+</html>
